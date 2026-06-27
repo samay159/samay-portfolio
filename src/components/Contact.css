@@ -1,0 +1,93 @@
+.contact__inner {
+  max-width: 680px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  overflow: visible;
+}
+
+.contact__glow {
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(196, 88, 32, 0.14) 0%, transparent 65%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.contact__heading {
+  font-size: clamp(28px, 5.5vw, 56px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  margin-bottom: 18px;
+}
+
+.contact__sub {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  margin-bottom: 40px;
+}
+
+.contact__actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+}
+
+.contact__email-btn { font-size: 15px; padding: 14px 28px; }
+
+.contact__links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.contact__link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.contact__link:hover { color: var(--accent-light); }
+.contact__link--location { cursor: default; }
+.contact__link--location:hover { color: var(--text-secondary); }
+
+/* ── Phone ── */
+@media (max-width: 600px) {
+  .contact__sub { font-size: 15px; margin-bottom: 32px; }
+  .contact__glow { width: 300px; height: 300px; }
+
+  .contact__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .contact__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .contact__email-btn { padding: 13px 20px; font-size: 14px; }
+
+  .contact__links { gap: 16px; }
+  .contact__link { font-size: 13px; }
+}
+
+/* ── Small phone ── */
+@media (max-width: 380px) {
+  .contact__links { flex-direction: column; gap: 12px; align-items: flex-start; padding: 0 4px; }
+  .contact__link { font-size: 13px; }
+}

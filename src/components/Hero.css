@@ -1,0 +1,279 @@
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  padding: 120px 0 80px;
+  z-index: 1;
+}
+
+/* ── Parallax orbs ── */
+.hero__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+  transition: transform 0.12s ease-out;
+}
+
+.hero__orb--1 {
+  width: 700px;
+  height: 700px;
+  background: radial-gradient(circle, rgba(196, 88, 32, 0.18) 0%, transparent 65%);
+  top: -200px;
+  left: -200px;
+}
+
+.hero__orb--2 {
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, rgba(232, 148, 74, 0.1) 0%, transparent 65%);
+  bottom: -100px;
+  right: -120px;
+}
+
+.hero__orb--3 {
+  width: 340px;
+  height: 340px;
+  background: radial-gradient(circle, rgba(240, 223, 188, 0.06) 0%, transparent 65%);
+  top: 40%;
+  right: 20%;
+}
+
+.hero__content { position: relative; z-index: 2; }
+
+/* ── Badge ── */
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.22);
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4ade80;
+  margin-bottom: 28px;
+  animation: hero-badge-in 0.7s cubic-bezier(0.16,1,0.3,1) forwards,
+             badge-float 4s ease-in-out 1s infinite;
+  opacity: 0;
+}
+
+@keyframes hero-badge-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes badge-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-5px); }
+}
+
+.hero__badge-dot {
+  width: 7px;
+  height: 7px;
+  background: #22c55e;
+  border-radius: 50%;
+  animation: pulse-green 2.2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6); }
+  50%       { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+}
+
+/* ── Name ── */
+.hero__name {
+  font-size: clamp(38px, 7.5vw, 84px);
+  font-weight: 900;
+  line-height: 1.06;
+  margin-bottom: 16px;
+  letter-spacing: -2px;
+  animation: hero-fade-up 0.8s cubic-bezier(0.16,1,0.3,1) 0.12s both;
+}
+
+.hero__title {
+  font-size: clamp(12px, 2vw, 17px);
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+  font-family: 'Fira Code', monospace;
+  letter-spacing: 1.5px;
+  animation: hero-fade-up 0.8s cubic-bezier(0.16,1,0.3,1) 0.24s both;
+}
+
+.hero__tagline {
+  font-size: clamp(14px, 2vw, 18px);
+  color: var(--text-secondary);
+  max-width: 600px;
+  line-height: 1.8;
+  margin-bottom: 36px;
+  min-height: 2.6em;
+  animation: hero-fade-up 0.8s cubic-bezier(0.16,1,0.3,1) 0.38s both;
+}
+
+/* ── CTA buttons ── */
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 56px;
+  animation: hero-fade-up 0.8s cubic-bezier(0.16,1,0.3,1) 0.52s both;
+}
+
+/* ── Stats ── */
+.hero__stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  animation: hero-fade-up 0.8s cubic-bezier(0.16,1,0.3,1) 0.62s both;
+}
+
+.hero__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 32px;
+  margin-right: 32px;
+  border-right: 1px solid var(--border);
+}
+
+.hero__stat:last-child {
+  border-right: none;
+  padding-right: 0;
+  margin-right: 0;
+}
+
+.hero__stat-value {
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -1.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero__stat-suffix {
+  font-size: 17px;
+  font-weight: 700;
+  opacity: 0.6;
+}
+
+.hero__stat-label {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-weight: 600;
+  font-family: 'Fira Code', monospace;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ── Scroll hint ── */
+.hero__scroll-hint {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-family: 'Fira Code', monospace;
+  animation: scroll-float 2.8s ease-in-out infinite;
+}
+
+.hero__scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, transparent, var(--accent));
+  opacity: 0.45;
+}
+
+@keyframes scroll-float {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(-8px); }
+}
+
+/* ── Shared hero fade-up ── */
+@keyframes hero-fade-up {
+  from { opacity: 0; transform: translateY(28px) scale(0.97); filter: blur(8px); }
+  to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+/* Override global fade-in inside hero */
+.hero .fade-in {
+  opacity: 0;
+  animation: hero-fade-up 0.8s cubic-bezier(0.16,1,0.3,1) forwards;
+  filter: none;
+  transform: none;
+  transition: none;
+}
+.hero .fade-in-delay-1 { animation-delay: 0.12s; }
+.hero .fade-in-delay-2 { animation-delay: 0.25s; }
+.hero .fade-in-delay-3 { animation-delay: 0.38s; }
+.hero .fade-in-delay-4 { animation-delay: 0.52s; }
+
+/* ── Tablet ── */
+@media (max-width: 768px) {
+  .hero { padding: 100px 0 60px; min-height: 100svh; }
+  .hero__orb--1 { width: 400px; height: 400px; top: -100px; left: -100px; }
+  .hero__orb--2 { width: 300px; height: 300px; }
+  .hero__orb--3 { display: none; }
+  .hero__stat { padding-right: 24px; margin-right: 24px; }
+  .hero__stat-value { font-size: 28px; }
+  .hero__actions { margin-bottom: 40px; }
+}
+
+/* ── Phone ── */
+@media (max-width: 600px) {
+  .hero { padding: 90px 0 56px; }
+  .hero__name { letter-spacing: -1.5px; }
+  .hero__badge { font-size: 12px; padding: 5px 14px; margin-bottom: 22px; }
+  .hero__tagline { margin-bottom: 28px; }
+
+  /* Stack buttons vertically */
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 36px;
+  }
+  .hero__actions .btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* 2×2 stats grid */
+  .hero__stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .hero__stat {
+    padding: 0 16px 20px 0;
+    margin: 0;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero__stat:nth-child(odd)  { border-right: 1px solid var(--border); }
+  .hero__stat:nth-child(3),
+  .hero__stat:nth-child(4)    { border-bottom: none; padding-top: 20px; padding-bottom: 0; }
+  .hero__stat:nth-child(even) { padding-left: 16px; }
+  .hero__stat-value { font-size: 26px; }
+
+  .hero__scroll-hint { display: none; }
+}
+
+/* ── Small phone ── */
+@media (max-width: 380px) {
+  .hero__name { letter-spacing: -1px; }
+  .hero__stat-value { font-size: 22px; }
+  .hero__stat-label { font-size: 10px; }
+}

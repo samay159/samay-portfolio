@@ -1,0 +1,16 @@
+.tw-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  background: #E07030;
+  margin-left: 3px;
+  vertical-align: text-bottom;
+  border-radius: 1px;
+  animation: tw-blink 0.75s step-end infinite;
+  box-shadow: 0 0 7px rgba(224, 112, 48, 0.85);
+}
+
+@keyframes tw-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}

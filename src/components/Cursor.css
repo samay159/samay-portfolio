@@ -1,0 +1,86 @@
+/* Hide system cursor on pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  *, *::before, *::after { cursor: none !important; }
+}
+
+/* ── Dot ── */
+.cursor-dot {
+  position: fixed;
+  top: -4px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  background: #E07030;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  box-shadow: 0 0 10px #E07030, 0 0 22px rgba(224, 112, 48, 0.5);
+  transition: width 0.2s ease, height 0.2s ease,
+              top 0.2s ease, left 0.2s ease, background 0.2s ease;
+  will-change: transform;
+}
+
+.cursor-dot--hover {
+  top: -7px;
+  left: -7px;
+  width: 14px;
+  height: 14px;
+  background: #F0DFBC;
+  box-shadow: 0 0 14px #F0DFBC, 0 0 30px rgba(240, 223, 188, 0.55);
+}
+
+/* ── Ring ── */
+.cursor-ring {
+  position: fixed;
+  top: -22px;
+  left: -22px;
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid rgba(224, 112, 48, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  will-change: transform;
+  transition: width 0.3s ease, height 0.3s ease,
+              top 0.3s ease, left 0.3s ease, border-color 0.3s ease;
+}
+
+.cursor-ring--hover {
+  top: -34px;
+  left: -34px;
+  width: 68px;
+  height: 68px;
+  border-color: rgba(240, 223, 188, 0.5);
+}
+
+/* ── Click ripple ── */
+.cursor-ripple {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border: 1.5px solid rgba(224, 112, 48, 0.8);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  animation: cursor-ripple-out 0.55s ease-out forwards;
+}
+
+@keyframes cursor-ripple-out {
+  to {
+    width: 90px;
+    height: 90px;
+    margin: -45px 0 0 -45px;
+    border-color: transparent;
+    opacity: 0;
+  }
+}
+
+/* ── Hide completely on touch screens ── */
+@media (hover: none) and (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring,
+  .cursor-ripple { display: none !important; }
+}

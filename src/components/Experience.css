@@ -1,0 +1,172 @@
+.exp__timeline { display: flex; flex-direction: column; width: 100%; }
+
+.exp__item {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 20px;
+  margin-bottom: 20px;
+  width: 100%;
+  align-items: start;
+}
+
+.exp__line-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 22px;
+}
+
+/* ── Dot ── */
+.exp__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #150a04;
+  border: 2px solid #2a1408;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.exp__dot--active {
+  background: var(--accent-2);
+  border-color: var(--accent-light);
+  box-shadow: 0 0 0 4px rgba(224, 112, 48, 0.15);
+  animation: pulse-jupiter 2.2s ease-in-out infinite;
+}
+
+@keyframes pulse-jupiter {
+  0%, 100% { box-shadow: 0 0 0 0   rgba(224, 112, 48, 0.6); }
+  50%       { box-shadow: 0 0 0 8px rgba(224, 112, 48, 0); }
+}
+
+/* ── Connector ── */
+.exp__connector {
+  width: 1px;
+  flex: 1;
+  min-height: 40px;
+  background: linear-gradient(to bottom, rgba(224, 112, 48, 0.38), transparent);
+  margin-top: 6px;
+  transform-origin: top;
+  transform: scaleY(0);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.2s;
+}
+.exp__item.visible .exp__connector { transform: scaleY(1); }
+
+/* ── Card ── */
+.exp__card { width: 100%; min-width: 0; }
+
+.exp__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.exp__header > div { min-width: 0; }
+
+.exp__role {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  letter-spacing: -0.3px;
+  line-height: 1.3;
+}
+
+.exp__company {
+  font-size: 13px;
+  color: var(--accent-light);
+  font-weight: 600;
+  font-family: 'Fira Code', monospace;
+  opacity: 0.9;
+}
+
+.exp__meta { flex-shrink: 0; }
+
+.exp__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: 'Fira Code', monospace;
+  background: rgba(224, 112, 48, 0.05);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+}
+
+.exp__badge--active {
+  background: rgba(224, 112, 48, 0.1);
+  border-color: rgba(224, 112, 48, 0.25);
+  color: var(--accent-light);
+}
+
+.exp__badge-dot {
+  width: 5px;
+  height: 5px;
+  background: var(--accent-light);
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: pulse-jupiter 2.2s ease-in-out infinite;
+}
+
+.exp__bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.exp__bullet {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  padding-left: 18px;
+  position: relative;
+}
+
+.exp__bullet::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 6px;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.5;
+}
+
+.exp__stack { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* ── Tablet ── */
+@media (max-width: 768px) {
+  .exp__item { grid-template-columns: 20px minmax(0, 1fr); gap: 16px; }
+  .exp__role { font-size: 17px; }
+}
+
+/* ── Phone ── */
+@media (max-width: 600px) {
+  .exp__item { grid-template-columns: 16px minmax(0, 1fr); gap: 12px; margin-bottom: 16px; }
+  .exp__header { flex-direction: column; gap: 8px; margin-bottom: 14px; }
+  .exp__role { font-size: 16px; }
+  .exp__company { font-size: 12px; }
+  .exp__badge { font-size: 10px; padding: 4px 10px; white-space: normal; }
+  .exp__bullet { font-size: 13px; padding-left: 14px; }
+  .exp__card { padding: 18px 14px; }
+}
+
+/* ── Small phone: drop the timeline rail, full-width cards ── */
+@media (max-width: 420px) {
+  .exp__item { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .exp__line-col { display: none; }
+  .exp__role { font-size: 15px; }
+}

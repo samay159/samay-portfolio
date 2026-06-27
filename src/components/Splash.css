@@ -1,0 +1,130 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #050508;
+  overflow: hidden;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
+}
+
+.splash--out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ── Pulsing glow behind the mark ── */
+.splash__glow {
+  position: absolute;
+  width: min(600px, 120vw);
+  height: min(600px, 120vw);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(224, 112, 48, 0.16), transparent 60%);
+  filter: blur(20px);
+  animation: splash-glow 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes splash-glow {
+  0%, 100% { transform: scale(1);    opacity: 0.65; }
+  50%       { transform: scale(1.14); opacity: 1; }
+}
+
+.splash__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 24px;
+}
+
+/* ── Logo ── */
+.splash__logo {
+  display: flex;
+  margin-bottom: 26px;
+  border-radius: 22px;
+  box-shadow: 0 0 50px rgba(224, 112, 48, 0.35);
+  animation: splash-logo-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.splash__logo svg {
+  width: clamp(74px, 22vw, 96px);
+  height: clamp(74px, 22vw, 96px);
+  display: block;
+  border-radius: 22px;
+}
+
+@keyframes splash-logo-in {
+  from { opacity: 0; transform: scale(0.7) translateY(10px); }
+  to   { opacity: 1; transform: scale(1)   translateY(0); }
+}
+
+/* ── Name + role ── */
+.splash__name {
+  font-size: clamp(26px, 7vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: linear-gradient(125deg, #F0DFBC 0%, #E8944A 50%, #E07030 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0;
+  animation: splash-up 0.7s ease 0.25s both;
+}
+
+.splash__role {
+  margin-top: 10px;
+  font-family: 'Fira Code', monospace;
+  font-size: clamp(11px, 3vw, 13px);
+  letter-spacing: 1.5px;
+  color: var(--text-secondary);
+  opacity: 0;
+  animation: splash-up 0.7s ease 0.4s both;
+}
+
+@keyframes splash-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Progress bar ── */
+.splash__bar {
+  margin-top: 34px;
+  width: clamp(170px, 52vw, 240px);
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(224, 112, 48, 0.12);
+  overflow: hidden;
+  opacity: 0;
+  animation: splash-up 0.7s ease 0.55s both;
+}
+
+.splash__bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #C45820, #E07030, #F4A85C);
+  box-shadow: 0 0 12px rgba(224, 112, 48, 0.6);
+  transition: width 0.12s linear;
+}
+
+.splash__pct {
+  margin-top: 12px;
+  font-family: 'Fira Code', monospace;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  opacity: 0;
+  animation: splash-up 0.7s ease 0.55s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash__glow { animation: none; }
+  .splash__logo,
+  .splash__name,
+  .splash__role,
+  .splash__bar,
+  .splash__pct { animation-duration: 0.01ms; }
+}

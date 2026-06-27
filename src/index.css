@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* ── Backgrounds — deep space black ── */
+  --bg-primary:    #050508;
+  --bg-secondary:  #0d0a07;
+  --bg-card:       rgba(200, 120, 50, 0.04);
+  --bg-card-hover: rgba(200, 120, 50, 0.09);
+
+  /* ── Borders ── */
+  --border:       rgba(224, 112, 48, 0.12);
+  --border-hover: rgba(232, 148, 74, 0.42);
+
+  /* ── Text — warm cream, like Jupiter's light bands ── */
+  --text-primary:   #F0DFBC;
+  --text-secondary: #b09070;
+  --text-muted:     #7a5a3c;
+
+  /* ── Jupiter orange accent family ── */
+  --accent:       #E07030;
+  --accent-2:     #C45820;
+  --accent-light: #F09850;
+  --accent-pale:  #FDF0D8;
+  --accent-glow:  rgba(224, 112, 48, 0.28);
+
+  /* ── Supporting ── */
+  --amber:  #E8944A;
+  --copper: #C47A3A;
+  --cream:  #F0DFBC;
+  --ice:    #C8D8E4;
+  --green:  #22c55e;
+  --rose:   #fb7185;
+  --violet: #a78bfa;
+  --cyan:   #06b6d4;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #C45820 var(--bg-secondary);
+  overflow-x: hidden;
+  width: 100%;
+}
+::-webkit-scrollbar       { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-secondary); }
+::-webkit-scrollbar-thumb { background: var(--accent-2); border-radius: 3px; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  position: relative;
+}
+
+/* Page wrapper never exceeds the viewport */
+main { width: 100%; max-width: 100vw; overflow-x: hidden; }
+
+a { color: inherit; text-decoration: none; }
+
+/* Media never overflows its container */
+img, svg, canvas, video { max-width: 100%; }
+
+/* ── Layout ── */
+.section { padding: 108px 0; position: relative; z-index: 1; width: 100%; }
+
+.container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 28px; }
+
+/* Long words/URLs wrap instead of forcing horizontal scroll */
+p, span, a, li, h1, h2, h3, h4, div { overflow-wrap: break-word; }
+
+/* ── Section label ── */
+.section-label {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  color: var(--accent-light);
+  margin-bottom: 14px;
+  display: block;
+  opacity: 0.85;
+}
+
+.section-title {
+  font-size: clamp(30px, 4.5vw, 44px);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 18px;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+.section-subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  max-width: 540px;
+  margin-bottom: 64px;
+  line-height: 1.8;
+}
+
+/* ── Gradient text — cream → amber → Jupiter orange ── */
+.gradient-text {
+  background: linear-gradient(125deg, #F0DFBC 0%, #E8944A 50%, #E07030 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─────────────────────────────────────────
+   Glass card — spotlight via CSS vars (--mx / --my set by JS)
+───────────────────────────────────────── */
+.glass-card {
+  --mx: -600px;
+  --my: -600px;
+  position: relative;
+  background:
+    radial-gradient(320px circle at var(--mx) var(--my), rgba(224, 112, 48, 0.07), transparent 70%),
+    var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 28px;
+  backdrop-filter: blur(14px);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(224, 112, 48, 0.26);
+  box-shadow: 0 20px 60px rgba(196, 88, 32, 0.1);
+}
+
+/* ── Scroll reveal ── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(32px) scale(0.97);
+  filter: blur(6px);
+  transition:
+    opacity   0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    filter    0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fade-in.visible { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+.fade-in-delay-1 { transition-delay: 0.08s; }
+.fade-in-delay-2 { transition-delay: 0.18s; }
+.fade-in-delay-3 { transition-delay: 0.30s; }
+.fade-in-delay-4 { transition-delay: 0.44s; }
+
+/* ── Tag pill ── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  background: rgba(224, 112, 48, 0.08);
+  border: 1px solid rgba(224, 112, 48, 0.2);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent-light);
+  font-family: 'Fira Code', monospace;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.tag:hover {
+  background: rgba(224, 112, 48, 0.18);
+  border-color: rgba(240, 152, 80, 0.45);
+  color: var(--cream);
+}
+
+/* ── Divider ── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(224, 112, 48, 0.18), transparent);
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: none;
+  border: none;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: 0.1px;
+  position: relative;
+  transition: box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #E07030, #C45820);
+  color: #1A0E06;
+  box-shadow: 0 4px 20px rgba(224, 112, 48, 0.45), 0 1px 3px rgba(0,0,0,0.5);
+  animation: btn-glow-pulse 3s ease-in-out infinite;
+}
+
+@keyframes btn-glow-pulse {
+  0%, 100% { box-shadow: 0 4px 20px rgba(224, 112, 48, 0.45), 0 1px 3px rgba(0,0,0,0.4); }
+  50%       { box-shadow: 0 4px 36px rgba(232, 148, 74, 0.75), 0 0 0 4px rgba(224,112,48,0.12), 0 1px 3px rgba(0,0,0,0.4); }
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #F09850, #E07030);
+  animation: none;
+  box-shadow: 0 8px 40px rgba(224, 112, 48, 0.65), 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.btn-outline:hover {
+  border-color: rgba(224, 112, 48, 0.4);
+  color: var(--accent-light);
+  background: rgba(224, 112, 48, 0.05);
+}
+
+/* ── Tablet ── */
+@media (max-width: 768px) {
+  .section { padding: 72px 0; }
+  .section-title { font-size: clamp(24px, 5vw, 36px); }
+  .section-subtitle { font-size: 15px; margin-bottom: 40px; }
+  .fade-in { filter: none; transform: translateY(20px); }
+  .container { padding: 0 20px; }
+}
+
+/* ── Phone ── */
+@media (max-width: 600px) {
+  .section { padding: 56px 0; }
+  .container { padding: 0 16px; }
+  .section-title { margin-bottom: 10px; }
+  .section-subtitle { font-size: 14px; margin-bottom: 28px; max-width: 100%; }
+  .glass-card { padding: 18px 16px; border-radius: 12px; }
+  .tag { font-size: 10px; padding: 3px 8px; }
+  .btn { padding: 11px 20px; font-size: 13px; }
+}
+
+/* ── Small phone ── */
+@media (max-width: 380px) {
+  .section { padding: 48px 0; }
+  .container { padding: 0 14px; }
+  .glass-card { padding: 16px 14px; }
+}

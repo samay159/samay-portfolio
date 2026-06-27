@@ -1,0 +1,161 @@
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 56px;
+  align-items: start;
+}
+
+.about__text { min-width: 0; }
+
+.about__para {
+  font-size: 16px;
+  color: var(--text-secondary);
+  line-height: 1.85;
+  margin-bottom: 16px;
+}
+
+/* ── Contact row ── */
+.about__contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.about__contact-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+  min-width: 0;
+  word-break: break-all;
+}
+
+a.about__contact-item:hover { color: var(--accent-light); }
+
+/* ── Right card column ── */
+.about__card-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.about__avatar-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+  padding: 24px 20px;
+  background: linear-gradient(145deg, rgba(196, 88, 32, 0.1) 0%, rgba(5, 5, 8, 0.02) 100%);
+  border-color: rgba(224, 112, 48, 0.2);
+}
+
+.about__avatar {
+  width: 72px;
+  height: 72px;
+  background: linear-gradient(135deg, #E07030, #C45820);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 900;
+  color: #1A0E06;
+  letter-spacing: -1px;
+  box-shadow: 0 0 0 3px rgba(224, 112, 48, 0.2), 0 0 40px rgba(196, 88, 32, 0.32);
+  flex-shrink: 0;
+}
+
+.about__avatar-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+  letter-spacing: -0.3px;
+}
+
+.about__avatar-role {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+  font-family: 'Fira Code', monospace;
+}
+
+.about__avatar-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.08);
+  border: 1px solid rgba(34, 197, 94, 0.18);
+  border-radius: 100px;
+  padding: 4px 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.about__status-dot {
+  width: 6px;
+  height: 6px;
+  background: #22c55e;
+  border-radius: 50%;
+  flex-shrink: 0;
+  animation: pulse-green 2.2s ease-in-out infinite;
+}
+
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5); }
+  50%       { box-shadow: 0 0 0 5px rgba(34, 197, 94, 0); }
+}
+
+/* ── Quick facts ── */
+.about__quick-facts { display: flex; flex-direction: column; gap: 0; }
+
+.about__quick-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  font-family: 'Fira Code', monospace;
+}
+
+.about__fact {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(224, 112, 48, 0.08);
+  line-height: 1.5;
+}
+
+.about__fact:last-child { border-bottom: none; }
+
+/* ── Tablet ── */
+@media (max-width: 900px) {
+  .about__grid { grid-template-columns: 1fr; gap: 40px; }
+  .about__card-col { flex-direction: row; flex-wrap: wrap; }
+  .about__avatar-card, .about__quick-facts { flex: 1; min-width: 240px; }
+}
+
+/* ── Phone ── */
+@media (max-width: 600px) {
+  .about__para { font-size: 15px; }
+  .about__card-col { flex-direction: column; }
+  .about__avatar-card, .about__quick-facts { width: 100%; min-width: 0; flex: none; }
+  .about__contact-row { flex-direction: column; gap: 12px; }
+  .about__contact-item { font-size: 13px; word-break: break-all; }
+}
+
+/* ── Small phone ── */
+@media (max-width: 380px) {
+  .about__avatar { width: 60px; height: 60px; font-size: 20px; }
+  .about__fact { font-size: 12px; }
+}

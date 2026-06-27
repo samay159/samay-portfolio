@@ -1,0 +1,118 @@
+.edu__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
+.edu__col, .edu__right-col { min-width: 0; }
+.edu__details, .edu__cert > div { min-width: 0; }
+
+.edu__col-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  font-family: 'Fira Code', monospace;
+}
+
+.edu__cards { display: flex; flex-direction: column; gap: 14px; }
+
+.edu__card { display: flex; gap: 16px; align-items: flex-start; }
+
+.edu__icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+
+.edu__degree {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  line-height: 1.3;
+  letter-spacing: -0.2px;
+}
+
+.edu__spec {
+  font-size: 11px;
+  color: var(--accent-light);
+  font-weight: 600;
+  font-family: 'Fira Code', monospace;
+  margin-bottom: 6px;
+  opacity: 0.85;
+}
+
+.edu__institution {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.edu__location { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+
+.edu__period-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.edu__grade {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--green);
+  font-family: 'Fira Code', monospace;
+}
+
+.edu__note { font-size: 12px; color: var(--text-muted); }
+
+.edu__right-col { display: flex; flex-direction: column; gap: 32px; }
+
+.edu__certs { display: flex; flex-direction: column; gap: 10px; }
+
+.edu__cert { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; }
+
+.edu__cert-icon { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+
+.edu__cert-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.45;
+  margin-bottom: 4px;
+}
+
+.edu__cert-issuer { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+
+.edu__cert-date {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-family: 'Fira Code', monospace;
+}
+
+/* ── Tablet ── */
+@media (max-width: 900px) {
+  .edu__layout { grid-template-columns: 1fr; gap: 32px; }
+  .edu__right-col { gap: 24px; }
+}
+
+/* ── Phone ── */
+@media (max-width: 600px) {
+  .edu__layout { gap: 28px; }
+  .edu__card { gap: 12px; }
+  .edu__icon { font-size: 20px; }
+  .edu__degree { font-size: 14px; }
+  .edu__institution { font-size: 12px; }
+  .edu__cert { padding: 14px; gap: 12px; }
+  .edu__cert-title { font-size: 12px; }
+  .edu__period-row { gap: 8px; }
+}
+
+/* ── Small phone ── */
+@media (max-width: 380px) {
+  .edu__card { gap: 10px; }
+  .edu__icon { display: none; }
+  .edu__cert-icon { display: none; }
+  .edu__cert { padding: 12px; }
+}
