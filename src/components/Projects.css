@@ -15,6 +15,11 @@
   border-color: rgba(224, 112, 48, 0.3);
 }
 
+/* ── A lone last card fills the row instead of leaving a gap ── */
+.projects__card:last-child:nth-child(odd):not(.projects__card--featured) {
+  grid-column: 1 / -1;
+}
+
 .projects__card {
   display: flex;
   flex-direction: column;
@@ -98,11 +103,76 @@
 
 .projects__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
 
+/* ── Architecture chain ── */
+.projects__arch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 0;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: 'Fira Code', monospace;
+  font-size: 12px;
+}
+
+.projects__arch-step { display: inline-flex; align-items: center; }
+
+.projects__arch-layer {
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.projects__arch-arrow {
+  color: var(--accent);
+  margin: 0 8px;
+}
+
+/* ── Highlights ── */
+.projects__highlights {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.projects__highlight {
+  position: relative;
+  padding-left: 18px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.projects__highlight::before {
+  content: '▹';
+  position: absolute;
+  left: 0;
+  color: var(--accent-light);
+}
+
+/* ── Metrics ── */
+.projects__metrics { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.projects__metric {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 8px;
+  color: var(--accent-pale);
+  background: rgba(224, 112, 48, 0.1);
+  border: 1px solid rgba(224, 112, 48, 0.28);
+  font-family: 'Fira Code', monospace;
+  white-space: nowrap;
+}
+
 /* ── Tablet ── */
 @media (max-width: 768px) {
   .projects__grid { gap: 14px; }
   .projects__title { font-size: 17px; }
   .projects__desc { font-size: 13px; }
+  .projects__highlight { font-size: 13px; }
 }
 
 /* ── Phone ── */

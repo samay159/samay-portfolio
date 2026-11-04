@@ -15,17 +15,20 @@ export default function About() {
               Turning AI into <span className="gradient-text">real systems</span>
             </h2>
             <p className="about__para">
-              I&apos;m a final-year B.Tech (CSE) student and working AI Developer at SolutionOne ERP,
-              where I build systems that don&apos;t just answer questions — they act autonomously.
+              I&apos;m a Junior AI Developer at SolutionOne ERP and a 2026 B.Tech (CSE) graduate. I build
+              complete systems, from the database and API to the AI layer and the web and mobile apps,
+              and ship them to people who use them every day.
             </p>
             <p className="about__para">
-              My B.Tech thesis wasn&apos;t a prototype. It went live in production, handling real
-              company-wide data across three integrated modules: a conversational LLM + SQL Agent,
-              a RAG-based FAQ system, and Power BI dashboards — all built end-to-end by me.
+              Right now I&apos;m the sole developer of SolutionOne Workspace, the platform my company runs
+              its daily work on, and of AI Reporting, which lets ERP users ask questions in plain English
+              and get verified answers. Before that, my B.Tech thesis, an LLM + SQL Agent support system,
+              went live in production.
             </p>
             <p className="about__para">
-              I care about the full lifecycle: architecture, implementation, testing, and deployment.
-              I write backend APIs that have to hold up under real users, not just demo conditions.
+              I work AI-native. I plan in small chunks that each end in a test, and I build with Claude
+              Code, while the architecture, the security boundaries and every design decision stay mine.
+              AI gives me the speed. Tests, backups and rollbacks keep it reliable.
             </p>
 
             <div className="about__contact-row">
@@ -70,11 +73,11 @@ export default function About() {
             <div className="glass-card about__quick-facts">
               <p className="about__quick-title">Quick facts</p>
               {[
+                ['🚀', 'Work platform live in production'],
+                ['🤖', 'Claude-powered NL → SQL over 400+ ERP tables'],
+                ['🛠️', 'React · TypeScript · NestJS · FastAPI · SQL Server'],
+                ['📱', 'Native Android: Kotlin + Jetpack Compose'],
                 ['🎓', 'CGPA 9.03/10 — Zero backlogs'],
-                ['🚀', 'Production AI system, not prototype'],
-                ['💡', 'LLMs · RAG · SQL Agents · Power BI'],
-                ['🛠️', 'Full-stack: React + Node + MySQL'],
-                ['📱', 'Building SplitRide on Flutter'],
               ].map(([icon, text]) => (
                 <div key={text} className="about__fact">
                   <span>{icon}</span>
